@@ -1,19 +1,19 @@
 # ParityKite — EU Pay Transparency (Directive 2023/970) CLI & GitHub Action
 
-Offline, zero-upload gender pay gap calculator and Directive (EU) 2023/970 Article 9 & 10 reporting workbench for HR/People Analytics teams and CI pipelines.
+Browser-local and offline-CLI gender pay gap calculator and Directive (EU) 2023/970 Article 9 & 10 reporting workbench for HR/People Analytics teams and CI pipelines.
 
-- **Web Workbench (Zero-Upload, No Signup)**: https://paritykite.cairnkithq.com/
+- **Web Workbench (Browser-Local Payroll Math, No Signup)**: https://paritykite.cairnkithq.com/
 - **Sample HTML Filing Report (180 Workers)**: https://paritykite.cairnkithq.com/sample-report
 - **Sample A4 Filing Pack PDF**: https://paritykite.cairnkithq.com/sample-filing-pack.pdf
 - **Sample Article 7 Response Letter PDF**: https://paritykite.cairnkithq.com/sample-article7-letter.pdf
-- **EU 27 Member State 2027 Reporting Guides**: https://paritykite.cairnkithq.com/eu
+- **EU 27 Member State Reporting Guides**: https://paritykite.cairnkithq.com/eu
 - **Article 9 Metric Calculation Guides**: https://paritykite.cairnkithq.com/metrics
 - **Employer Compliance Guides (Articles 5, 7 & 10)**: https://paritykite.cairnkithq.com/guides
 - **npm Package**: https://www.npmjs.com/package/@cairnkithq/paritykite-cli
 
 ## Quick Start (Zero-Dependency CLI)
 
-Requires Node.js 20 or later. Runs 100% locally with zero network uploads.
+Requires Node.js 20 or later. Runs locally on your workstation or CI runner without uploading payroll files.
 
 ```bash
 npx --yes @cairnkithq/paritykite-cli init-sample payroll.xlsx
@@ -70,17 +70,32 @@ jobs:
 - **Deterministic math**: Uses annual gross FTE-normalized pay rounded to exact integer cents (half-even rounding) and compares exact ratios before rounding percentages.
 - **Privacy masking**: Default minimum cell size is `3` women and `3` men per category (`--min-cell <n>`).
 - **Article 10 threshold (`--fail-on-5pct`)**: Writes the report and returns exit code `2` if any unmasked worker category reaches the exact `5.00%` absolute mean-gap screen. Under Article 10 of [Directive (EU) 2023/970](https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng), a mandatory joint pay assessment also requires the absence of objective, gender-neutral justification and an unremedied difference six months after reporting.
-- **EU baseline deadlines**: Annual reporting for 250+ workers from 7 June 2027, every three years for 150–249 workers from 7 June 2027, and every three years for 100–149 workers from 7 June 2031.
+## Data Handling & Data Paths
+
+- **Employee Payroll CSV/XLSX Calculations (Browser-Local / CLI-Local):** Employee payroll CSV/XLSX aggregation, FTE normalization, and pay quartile calculations run locally in browser memory (or locally in Node.js for the CLI). Zero employee payroll rows are uploaded.
+- **Optional AI Job-Ad Audit (Gemini API):** The optional Article 5 job-ad AI audit (and Pro AI Article 10 joint pay assessment outlines) sends the submitted job text to the Gemini API. Do not include employee-identifying payroll rows in AI text inputs.
+
+## Directive (EU) 2023/970 Article 9 Reporting Deadlines
+
+Reporting obligations under Article 9 of [Directive (EU) 2023/970](https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng) are phased by employer headcount (not a single blanket 2027 deadline for all EU employers):
+
+- **250+ workers:** June 7, 2027, annually.
+- **150–249 workers:** June 7, 2027, every 3 years.
+- **100–149 workers:** June 7, 2031, every 3 years (verify national transposition laws, as Member States may adopt stricter timelines or lower headcount thresholds).
+
+## Scope & Limitations
+
+- **Calculation & drafting aid:** ParityKite performs deterministic Article 9 pay-gap metrics, small-cell masking, and Article 10 5.00% threshold screening. Under Article 10, a mandatory joint pay assessment also requires the absence of objective, gender-neutral justification and an unremedied difference six months after reporting.
+- **Not legal advice:** ParityKite is an engineering and documentation aid, not legal advice or a guarantee of regulatory compliance. Always confirm national transposition laws and official reporting templates for your Member State before filing.
 
 ## Plans & Hosted Web Workbench
 
-- **Free Core ($0)**: Unlimited 100% browser-local CSV/XLSX Article 9 calculations, Article 10 5% threshold screen, interactive sample exports, CLI, and 1 free AI Article 5 job-ad audit.
+- **Free Core ($0)**: Unlimited browser-local CSV/XLSX Article 9 calculations, Article 10 5% threshold screen, interactive sample exports, CLI, and 1 free AI Article 5 job-ad audit.
 - **Starter 2027 Filing Pass ($49 one-time, no auto-renewal)**: One company for the 2026–2027 filing cycle with full A4 PDF/CSV/HTML/Markdown/JSON filing packs, Article 10 memo PDF, 10 Article 7 employee response letter PDFs, and 10 AI Article 5 job-ad audits.
 - **Pro Annual ($149/year, 5 seats)**: Unlimited legal entities and reporting cycles, unlimited Article 7 employee response letters, unlimited AI Article 5 job-ad audits, and AI Article 10 joint pay assessment outlines.
 
 Secure checkout & 14-day money-back guarantee handled by Freemius, Inc. (Official Merchant of Record). CairnKit never sees or stores your payment card details.
 
-## Support & Disclaimer
+## Support
 
 - Support: `support@cairnkithq.com`
-- ParityKite is an engineering and documentation aid; not legal advice or a guarantee of regulatory compliance. Confirm national transposition rules for your Member State before filing.
