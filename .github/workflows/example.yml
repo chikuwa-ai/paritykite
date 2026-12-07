@@ -1,0 +1,27 @@
+name: ParityKite EU Pay Transparency CI Example
+
+on:
+  workflow_dispatch:
+
+jobs:
+  audit-sample-payroll:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Article 9 & 10 Pay Gap Audit (180-Worker Sample)
+        id: paritykite
+        uses: chikuwa-ai/paritykite@v1
+        with:
+          sample: "true"
+          format: markdown
+          out: paritykite-sample-report.md
+          min-cell: "3"
+          fail-on-5pct: "false"
+      - name: Append Summary to Job Output
+        if: always()
+        run: |
+          if [ -f "${{ steps.paritykite.outputs.report-file }}" ]; then
+            cat "${{ steps.paritykite.outputs.report-file }}" >> "$GITHUB_STEP_SUMMARY"
+          fi

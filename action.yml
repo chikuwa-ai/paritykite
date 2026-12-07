@@ -1,0 +1,80 @@
+name: "ParityKite EU Pay Transparency Audit"
+description: "Calculate all seven Directive (EU) 2023/970 Article 9 gender pay gap metrics and screen for the Article 10 5% threshold offline."
+branding:
+  icon: "bar-chart-2"
+  color: "orange"
+inputs:
+  file:
+    description: "Path to local .csv or .xlsx payroll file (leave blank if sample is true)"
+    required: false
+    default: ""
+  sample:
+    description: "Set to true to run against the built-in 180-worker EU sample dataset"
+    required: false
+    default: "false"
+  format:
+    description: "Output format: json, markdown, html, or csv"
+    required: false
+    default: "json"
+  out:
+    description: "Optional output file path for saving the report"
+    required: false
+    default: ""
+  min-cell:
+    description: "Minimum per-sex cell size for privacy masking (positive integer)"
+    required: false
+    default: "3"
+  fail-on-5pct:
+    description: "Set to true to exit with code 2 when any visible category reaches the 5.00% mean-gap threshold"
+    required: false
+    default: "false"
+  cli-version:
+    description: "npm package version of @cairnkithq/paritykite-cli"
+    required: false
+    default: "1.0.0"
+outputs:
+  report-file:
+    description: "Path to written report file when out is provided"
+    value: ${{ steps.analyze.outputs.report_file }}
+runs:
+  using: "composite"
+  steps:
+    - name: Setup Node.js 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - id: analyze
+      name: Run ParityKite CLI Analysis
+      shell: bash
+      env:
+        INPUT_FILE: ${{ inputs.file }}
+        INPUT_SAMPLE: ${{ inputs.sample }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_MIN_CELL: ${{ inputs.min-cell }}
+        INPUT_FAIL_ON_5PCT: ${{ inputs.fail-on-5pct }}
+        INPUT_CLI_VERSION: ${{ inputs.cli-version }}
+      run: |
+        ARGS=("analyze" "--format" "$INPUT_FORMAT" "--min-cell" "$INPUT_MIN_CELL")
+        if [ "$INPUT_SAMPLE" = "true" ]; then
+          ARGS+=("--sample")
+        elif [ -n "$INPUT_FILE" ]; then
+          ARGS+=("$INPUT_FILE")
+        else
+          echo "paritykite action error: provide either 'file' or set 'sample: true'." >&2
+          exit 1
+        fi
+        if [ "$INPUT_FAIL_ON_5PCT" = "true" ]; then
+          ARGS+=("--fail-on-5pct")
+        fi
+        if [ -n "$INPUT_OUT" ]; then
+          ARGS+=("--out" "$INPUT_OUT")
+          set +e
+          npx --yes "@cairnkithq/paritykite-cli@$INPUT_CLI_VERSION" "${ARGS[@]}"
+          CODE=$?
+          set -e
+          echo "report_file=$INPUT_OUT" >> "$GITHUB_OUTPUT"
+          exit $CODE
+        else
+          npx --yes "@cairnkithq/paritykite-cli@$INPUT_CLI_VERSION" "${ARGS[@]}"
+        fi
