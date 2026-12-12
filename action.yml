@@ -29,7 +29,7 @@ inputs:
     required: false
     default: "false"
   cli-version:
-    description: "npm package version of @cairnkithq/paritykite-cli"
+    description: "Version of the ParityKite CLI GitHub Release tarball (for example 1.0.0)"
     required: false
     default: "1.0.0"
 outputs:
@@ -55,6 +55,7 @@ runs:
         INPUT_FAIL_ON_5PCT: ${{ inputs.fail-on-5pct }}
         INPUT_CLI_VERSION: ${{ inputs.cli-version }}
       run: |
+        CLI_URL="https://github.com/chikuwa-ai/paritykite/releases/download/v${INPUT_CLI_VERSION}/cairnkithq-paritykite-cli-${INPUT_CLI_VERSION}.tgz"
         ARGS=("analyze" "--format" "$INPUT_FORMAT" "--min-cell" "$INPUT_MIN_CELL")
         if [ "$INPUT_SAMPLE" = "true" ]; then
           ARGS+=("--sample")
@@ -70,11 +71,11 @@ runs:
         if [ -n "$INPUT_OUT" ]; then
           ARGS+=("--out" "$INPUT_OUT")
           set +e
-          npx --yes "@cairnkithq/paritykite-cli@$INPUT_CLI_VERSION" "${ARGS[@]}"
+          npx --yes "$CLI_URL" "${ARGS[@]}"
           CODE=$?
           set -e
           echo "report_file=$INPUT_OUT" >> "$GITHUB_OUTPUT"
           exit $CODE
         else
-          npx --yes "@cairnkithq/paritykite-cli@$INPUT_CLI_VERSION" "${ARGS[@]}"
+          npx --yes "$CLI_URL" "${ARGS[@]}"
         fi

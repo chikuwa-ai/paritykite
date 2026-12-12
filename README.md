@@ -9,16 +9,16 @@ Browser-local and offline-CLI gender pay gap calculator and Directive (EU) 2023/
 - **EU 27 Member State Reporting Guides**: https://paritykite.cairnkithq.com/eu
 - **Article 9 Metric Calculation Guides**: https://paritykite.cairnkithq.com/metrics
 - **Employer Compliance Guides (Articles 5, 7 & 10)**: https://paritykite.cairnkithq.com/guides
-- **npm Package**: https://www.npmjs.com/package/@cairnkithq/paritykite-cli
+- **CLI Release (v1.0.0 tarball)**: https://github.com/chikuwa-ai/paritykite/releases/tag/v1.0.0
 
 ## Quick Start (Zero-Dependency CLI)
 
 Requires Node.js 20 or later. Runs locally on your workstation or CI runner without uploading payroll files.
 
 ```bash
-npx --yes @cairnkithq/paritykite-cli init-sample payroll.xlsx
-npx --yes @cairnkithq/paritykite-cli analyze payroll.xlsx --format json --out report.json
-npx --yes @cairnkithq/paritykite-cli analyze --sample --format markdown --fail-on-5pct
+npx -y https://github.com/chikuwa-ai/paritykite/releases/download/v1.0.0/cairnkithq-paritykite-cli-1.0.0.tgz init-sample payroll.xlsx
+npx -y https://github.com/chikuwa-ai/paritykite/releases/download/v1.0.0/cairnkithq-paritykite-cli-1.0.0.tgz analyze payroll.xlsx --format json --out report.json
+npx -y https://github.com/chikuwa-ai/paritykite/releases/download/v1.0.0/cairnkithq-paritykite-cli-1.0.0.tgz analyze --sample --format markdown --fail-on-5pct
 ```
 
 ## GitHub Action Usage
@@ -56,7 +56,7 @@ jobs:
 | `out` | No | `""` | Optional file path to write the report output |
 | `min-cell` | No | `"3"` | Minimum per-sex headcount per category before small-cell privacy masking |
 | `fail-on-5pct` | No | `"false"` | Set to `"true"` to exit with code `2` when any visible category reaches the 5.00% mean-gap threshold |
-| `cli-version` | No | `1.0.0` | npm version of `@cairnkithq/paritykite-cli` |
+| `cli-version` | No | `1.0.0` | Version of the CLI GitHub Release tarball (`v<version>`) |
 
 | Output | Description |
 | :--- | :--- |
